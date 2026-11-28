@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fff0f6">
 <title>For Sowikshya, My Rasmalaiii 💗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --pink:#f45f9b;--pink-dark:#c63878;--rose:#ffe0ec;--soft:#fff5f9;
@@ -171,6 +172,97 @@ body.birthday-theme .feature-card h3,body.birthday-theme .timeline-item h3{color
 body.anniversary-theme .feature-card h3,body.anniversary-theme .timeline-item h3{color:#bd4388}
 @media(max-width:420px){.feature-grid{grid-template-columns:1fr}.secret-form{flex-direction:column}.secret-form .btn{width:100%;margin:0}.feature-card{padding:17px}}
 
+
+/* ===== UPGRADE: scrapbook look, 12 monthly themes, album book, counters ===== */
+:root{--hand:"Caveat","Segoe Print","Bradley Hand","Comic Sans MS",cursive;--acc:#d94381;--acc2:#ec478b;--ttl:#ce477f;--txt:#92516d;--bg:linear-gradient(160deg,#fff9fc,#ffe8f1 48%,#fff5fa)}
+html.tfade{animation:tfade .9s ease}@keyframes tfade{from{opacity:.4}}
+body{background:var(--bg)}
+h1{color:var(--ttl)}h1 span{color:var(--acc)}
+.section-title{font-family:var(--hand);font-weight:700;font-size:clamp(34px,9vw,46px);color:var(--ttl)}
+.intro,.note,.eyebrow,.journey-finish,footer,.subtitle,.journey-step-label{color:var(--txt)}
+.card .intro,.card .note{color:var(--ink)}
+.btn,.music{background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.btn{min-height:44px}.btn.secondary{color:var(--acc2)}
+.btn:hover{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent),0 8px 22px color-mix(in srgb,var(--acc) 40%,transparent)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.big-heart,.timebox strong,.count-heading,.feature-card h3,.timeline-item h3,.journey-progress-top{color:var(--acc)}
+.hero:before,.hero:after{color:var(--acc);opacity:.2}
+.journey-progress-fill{background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.journey-dot.active{background:var(--acc)}
+.card{position:relative;background-color:#fffdf8f2;background-image:radial-gradient(#0000000a 1px,transparent 1px);background-size:6px 6px;box-shadow:0 12px 30px #0000001a,0 2px 0 #00000008}
+.card.letter:before{content:"";position:absolute;top:-11px;left:50%;width:96px;height:22px;transform:translateX(-50%) rotate(-3deg);background:#ffe9a8b3;box-shadow:0 1px 3px #0002}
+.letter{background-image:repeating-linear-gradient(transparent 0 31px,color-mix(in srgb,var(--acc) 22%,transparent) 31px 32px)}
+.signature{font:700 30px var(--hand);color:var(--acc2)}
+.journey-active .signature{display:inline-block;animation:pen 2.6s steps(28) .4s both}
+@keyframes pen{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.amb{position:fixed;top:-30px;z-index:-1;pointer-events:none;color:var(--acc);opacity:.7;animation:amb linear forwards}
+@keyframes amb{to{transform:translate3d(var(--dx),112vh,0) rotate(var(--rot))}}
+.amb.rain{width:2px;height:18px;font-size:0;background:linear-gradient(transparent,var(--acc));opacity:.5}
+@media(prefers-reduced-motion:reduce){.amb{display:none}}
+/* counter */
+.jymd{font:700 clamp(24px,7vw,32px)/1.2 var(--hand);color:var(--acc2);margin:6px 0}
+.jbig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.jstat{background:#fff;border:1px dashed var(--acc);border-radius:16px;padding:12px 6px}
+.jstat b{display:block;font:700 clamp(30px,9vw,42px)/1 var(--hand);color:var(--acc)}.jstat small{font:11px Arial,sans-serif;letter-spacing:1px}
+/* timeline */
+.timeline-item.future{border:1px dashed var(--acc);background:#ffffff8c}
+.timeline-item.future:before{content:"◌";background:transparent;color:var(--acc)}
+.timeline-item small:after{content:" · together ✓"}.timeline-item.future small:after{content:" · coming soon ✧"}
+/* chapters */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 12px;scroll-snap-type:x proximity}
+.chips button{flex:0 0 auto;min-width:60px;min-height:44px;border-radius:22px;border:1px solid var(--line);background:#fff;color:var(--ink);scroll-snap-align:center;position:relative}
+.chips button.sel{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-color:transparent}
+.chips button.cur:after{content:"♥";position:absolute;top:-5px;right:3px;font-size:13px;color:var(--acc)}
+.cpanel{border-radius:24px;padding:20px 14px;background:var(--bg);color:var(--ink);border:1px solid #fff;box-shadow:var(--shadow);animation:appear .5s ease}
+.cpanel h3{font:700 clamp(30px,9vw,38px)/1.1 var(--hand);color:var(--ttl);margin:0;text-align:center}
+.cpanel p{font:14px/1.8 Arial,sans-serif;margin:8px 4px;text-align:center}.cpanel .theme-name{font:700 20px var(--hand);color:var(--acc2)}
+.cpols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 4px}
+.cpols .pol img,.cpols .miss{aspect-ratio:1}
+/* polaroids (album + chapters) */
+.pol{position:relative;display:block;min-width:0;border:0;background:#fff;padding:7px 7px 4px;box-shadow:0 5px 14px #0003;transform:rotate(var(--r,-2deg));cursor:zoom-in;color:#6b3a4a;animation:polIn .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0)*.2s + .3s)}
+.pol:before{content:"";position:absolute;top:-9px;left:50%;width:56px;height:16px;transform:translateX(-50%) rotate(-3deg);background:#ffe9a8b3}
+.pol img{display:block;width:100%;object-fit:cover;background:#ffe1ed}
+.pol .cap{display:block;padding:5px 2px 2px;font:600 clamp(18px,5vw,22px)/1.1 var(--hand);text-align:center}
+.pol .stamp{display:block;font:700 11px Arial,sans-serif;letter-spacing:1px;color:var(--acc2);text-align:center}
+.pol.ph{cursor:default}.miss{display:grid;place-items:center;padding:8px;background:#fff0f6;font:13px Arial,sans-serif;text-align:center;color:#a0446c}
+@keyframes polIn{from{opacity:0;transform:translateY(24px) scale(.9) rotate(calc(var(--r,-2deg)*2))}}
+/* book */
+.book-overlay{position:fixed;inset:0;z-index:25;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--acc2) 55%,#2a1020),#1d0d17 85%)}
+.book-overlay.show{display:flex;animation:appear .4s ease}
+.book-bar{width:min(92vw,400px);display:flex;align-items:center;justify-content:space-between;color:#fff;font:700 22px var(--hand)}
+.bk-btn{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff26;color:#fff;font-size:18px}
+.book-stage{position:relative;width:min(88vw,400px,calc((100vh - 190px)*.75));aspect-ratio:3/4;perspective:1600px;margin-left:14px}
+.book-spine{position:absolute;left:-13px;top:-4px;bottom:-4px;width:20px;border-radius:8px 0 0 8px;background:linear-gradient(90deg,var(--acc2),var(--acc) 60%,var(--acc2));box-shadow:-3px 0 10px #0006}
+.book-pages{position:absolute;inset:0;opacity:0;transition:opacity .5s}.opened .book-pages{opacity:1}
+.pg{position:absolute;inset:0;overflow:hidden;padding:20px 14px 28px;display:flex;flex-direction:column;border-radius:4px 12px 12px 4px;transform-origin:left center;color:#6b3a4a;background:#fffaf0 radial-gradient(#8a5a3a12 1px,transparent 1px) 0 0/5px 5px;box-shadow:3px 0 0 #eadfce,5px 0 0 #fffaf0,7px 0 0 #eadfce,10px 8px 20px #0006}
+.pg.out{animation:flipOut .65s ease-in forwards}.pg.in{animation:flipIn .65s ease-out both}
+@keyframes flipOut{to{transform:rotateY(-115deg);opacity:0;filter:brightness(.8)}}
+@keyframes flipIn{from{transform:rotateY(-115deg);opacity:0}}
+.pg h3{font:700 clamp(34px,10vw,44px)/1 var(--hand);color:var(--acc2);margin:0 0 6px;text-align:center}
+.pg .hand{font:600 20px/1.25 var(--hand);text-align:center;margin:6px 8px}
+.pgp{flex:1;min-height:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:12px}
+.pgc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.n1 .pol{width:76%}.n1 .pol img{aspect-ratio:4/5}
+.n2{flex-direction:column;flex-wrap:nowrap;align-items:center}.n2 .pol{width:60%}.n2 .pol img{aspect-ratio:4/3}.n2 .pol:nth-child(2){align-self:flex-end;margin-right:4%}.n2 .pol:nth-child(1){align-self:flex-start;margin-left:4%}
+.n3 .pol{width:44%}.n3 .pol:first-child{width:54%}.n3 .pol img{aspect-ratio:1}.n3 .cap{font-size:16px}
+.stk{position:absolute;font-size:30px;filter:drop-shadow(0 2px 2px #0003);pointer-events:none;animation:floaty 5s ease-in-out infinite}.s1{top:8px;right:10px}.s2{bottom:30px;left:10px}
+.pgn{position:absolute;bottom:5px;left:0;right:0;text-align:center;font:16px var(--hand);color:#b58a96}
+.book-cover{position:absolute;inset:0;border:0;border-radius:4px 12px 12px 4px;transform-origin:left center;transition:transform .9s cubic-bezier(.5,0,.2,1),visibility 0s .9s;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 18px 40px #0008,inset 0 0 0 8px #ffffff22,inset 0 0 0 10px #ffffff33;text-align:center;padding:20px}
+.book-cover *{backface-visibility:hidden}
+.book-cover small{font:700 11px Arial,sans-serif;letter-spacing:3px}.book-cover b{font:700 clamp(44px,13vw,60px)/.95 var(--hand)}.book-cover i{font:22px var(--hand);animation:beat 1.6s infinite}
+.ribbon{position:absolute;top:-4px;bottom:-4px;right:28px;width:20px;background:linear-gradient(90deg,#ffffffd9,#ffffff80)}.ribbon:after{content:"🎀";position:absolute;top:36%;left:50%;transform:translateX(-50%);font-size:36px}
+.opened .book-cover{transform:rotateY(-172deg);visibility:hidden;pointer-events:none}
+.book-nav{width:min(92vw,400px);display:flex;justify-content:space-between;gap:10px}.book-nav .btn{flex:1;margin:0}.book-nav .btn:disabled{opacity:.4}
+.polaroid-lightbox{z-index:40}
+/* music */
+.music{width:54px;height:54px;padding:0;border-radius:50%;font-size:24px;right:14px;bottom:14px;display:grid;place-items:center}
+.music.playing{animation:spin 6s linear infinite;box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 30%,transparent),0 0 24px var(--acc)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mplayer{display:none;position:fixed;right:12px;bottom:80px;z-index:20;width:min(320px,calc(100vw - 24px));padding:16px;text-align:center}.mplayer.open{display:block;animation:appear .3s ease}
+.mplayer input[type=range]{width:100%;accent-color:var(--acc)}.mplayer label{font:12px Arial,sans-serif;display:flex;align-items:center;gap:8px;justify-content:center}
+.disc{width:84px;height:84px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font-size:32px;background:conic-gradient(var(--acc),var(--acc2),#fff,var(--acc));box-shadow:0 6px 16px #0003}.disc.spin{animation:spin 6s linear infinite}
+.mtitle{font:700 24px var(--hand);color:var(--acc2)}
+@media(max-width:420px){.cpols{gap:10px}.n3 .cap{font-size:15px}}
 </style>
 </head>
 <body>
@@ -204,15 +296,35 @@ Keep being your adorable self, my sweetest Rasmalaiii. No website could ever ful
   </article>
 </section>
 
+<section id="journey-together">
+  <h2 class="section-title">Our Journey Together 💗</h2>
+  <p class="intro">Every moment since 7 October 2026, counted live.</p>
+  <div class="card" style="text-align:center">
+    <p class="count-date">Counting since <span id="jStartDate"></span></p>
+    <div class="jymd" id="jYmd">--</div>
+    <div class="jbig"><div class="jstat"><b id="jDays">--</b><small>TOTAL DAYS</small></div><div class="jstat"><b id="jMonths">--</b><small>TOTAL MONTHS</small></div></div>
+    <div class="timer" role="timer" aria-label="Time together">
+      <div class="timebox"><strong id="j-d">--</strong><small>DAYS</small></div>
+      <div class="timebox"><strong id="j-h">--</strong><small>HOURS</small></div>
+      <div class="timebox"><strong id="j-mi">--</strong><small>MINUTES</small></div>
+      <div class="timebox"><strong id="j-s">--</strong><small>SECONDS</small></div>
+    </div>
+    <p class="count-message">Not a countdown, just every moment we've already shared. ♡</p>
+  </div>
+</section>
+
 <section id="album">
   <h2 class="section-title">Our little memories 📸</h2>
   <p class="intro">A tiny collection of moments that mean a lot to me.</p>
-  <div style="text-align:center"><button class="btn" id="albumBtn" aria-expanded="false" aria-controls="albumDrop">Open Our Album 💗</button></div>
-  <div id="albumDrop" class="album-drop" aria-hidden="true">
-    <div class="album-rope" aria-hidden="true"></div>
-    <div class="gallery" id="gallery" aria-live="polite"><div class="empty">Loading our memories… 💗</div></div>
-    <p class="note" id="galleryNote">Add photos to <strong>assets/photos/</strong> in GitHub and they'll appear here automatically.</p>
-  </div>
+  <div style="text-align:center"><button class="btn" id="albumBtn" aria-expanded="false" aria-haspopup="dialog" aria-controls="book">Open Our Album 💗</button></div>
+  <p class="note">A little scrapbook: open the cover and turn the pages. 📖</p>
+</section>
+
+<section id="chapters">
+  <h2 class="section-title">Our Monthly Chapters 📖</h2>
+  <p class="intro">Twelve pages for twelve months. This month is marked with a heart.</p>
+  <div class="chips" id="chapterTabs" role="tablist" aria-label="Choose a month"></div>
+  <div class="cpanel" id="chapterPanel" role="tabpanel" aria-live="polite"></div>
 </section>
 
 <section id="videos">
@@ -230,8 +342,20 @@ Keep being your adorable self, my sweetest Rasmalaiii. No website could ever ful
 </section>
 
 <section id="birthday">
-  <h2 class="section-title">Two dates, lots of love 💕</h2>
+  <h2 class="section-title">Three dates, lots of love 💕</h2>
   <p class="intro">Counting down to the days we want to celebrate.</p>
+  <div class="card count-card">
+    <h3 class="count-heading">Someone Special's Birthday 🎂</h3>
+    <p class="count-date" id="myBirthdayDate"></p>
+    <div class="timer" id="myBirthdayTimer">
+      <div class="timebox"><strong id="m-days">--</strong><small>DAYS</small></div>
+      <div class="timebox"><strong id="m-hours">--</strong><small>HOURS</small></div>
+      <div class="timebox"><strong id="m-minutes">--</strong><small>MINUTES</small></div>
+      <div class="timebox"><strong id="m-seconds">--</strong><small>SECONDS</small></div>
+    </div>
+    <p class="count-message" id="myBirthdayMessage">Another reason to celebrate. 🎂✨</p>
+    <article class="anniversary-reveal" id="myBdReveal"><h3 style="text-align:center">Happy Birthday! 🎉</h3><p class="letter" id="myBdText"></p></article>
+  </div>
   <div class="card count-card">
     <h3 class="count-heading">Sowikshya's Birthday 🎂</h3>
     <p class="count-date" id="birthdayDate"></p>
@@ -302,14 +426,13 @@ Keep being your adorable self, my sweetest Rasmalaiii. No website could ever ful
 
 <section id="timeline-section">
   <h2 class="section-title">Our story, one moment at a time 🧸</h2>
-  <p class="intro">A little timeline for the memories that made us “us”. You can edit these moments to match your real story.</p>
+  <p class="intro">The dates that matter to us. Moments still ahead are dotted.</p>
   <div class="timeline">
-    <article class="timeline-item"><small>THE BEGINNING</small><h3>The day our story began 💗</h3><p>That first chapter of our story — the beginning of so many moments still waiting for us.</p></article>
-    <article class="timeline-item"><small>A FAVOURITE MEMORY</small><h3>A moment I keep close 🌸</h3><p>One of those little moments that may look ordinary to the world, but means something special to me.</p></article>
-    <article class="timeline-item"><small>RIGHT NOW</small><h3>Still choosing our story ♡</h3><p>We are still making memories, learning about each other, and adding new pages to our story.</p></article>
-    <article class="timeline-item"><small>WHAT'S NEXT</small><h3>More memories to come ✨</h3><p>More laughs, more pictures, more adventures, and more reasons to smile together.</p></article>
+    <article class="timeline-item" data-date="2026-10-07"><small>7 October 2026</small><h3>Our journey began 💗</h3><p>The first page of our story, and so many pages still waiting.</p></article>
+    <article class="timeline-item" data-date="2027-01-12"><small>12 January 2027</small><h3>My birthday 🎂</h3><p>A day to celebrate, with you in my story.</p></article>
+    <article class="timeline-item" data-date="2027-01-29"><small>29 January 2027</small><h3>Sowikshya's birthday 🎂</h3><p>A whole day for my Rasmalaiii.</p></article>
+    <article class="timeline-item" data-date="2027-10-07"><small>7 October 2027</small><h3>Our first anniversary 💍</h3><p>One year of us.</p></article>
   </div>
-  <p class="note">Personalize the timeline text in the HTML to include your actual first chat, first meeting, and favourite dates.</p>
 </section>
 
 <section id="voice-message">
@@ -359,11 +482,20 @@ Keep being your adorable self, my sweetest Rasmalaiii. No website could ever ful
   <span style="color:#d94381">One little website, lots of love.</span><br><span class="note">For your voice, upload assets/voice-message.mp3. Optional extra songs: assets/music-2.mp3 and assets/music-3.mp3.</span>
 </footer>
 
+<div class="book-overlay" id="book" role="dialog" aria-modal="true" aria-label="Our scrapbook album">
+  <div class="book-bar"><button class="bk-btn" id="bookSound" aria-pressed="false" aria-label="Page-turn sound: off">🔇</button><span id="bookCount" aria-live="polite"></span><button class="bk-btn" id="bookClose" aria-label="Close the album">✕</button></div>
+  <div class="book-stage" id="bookStage">
+    <div class="book-spine" aria-hidden="true"></div>
+    <div class="book-pages" id="bookPages" aria-live="polite"></div>
+    <button class="book-cover" id="bookCover" aria-label="Open the album"><span class="ribbon" aria-hidden="true"></span><small>OUR LITTLE WORLD</small><b>Sowikshya<br>&amp; me</b><i>tap to open ♡</i></button>
+  </div>
+  <div class="book-nav"><button class="btn secondary" id="bookPrev" aria-label="Previous page">← Prev</button><button class="btn" id="bookNext" aria-label="Next page">Next →</button></div>
+</div>
 <div class="polaroid-lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Photo memory">
   <button class="lightbox-close" id="lightboxClose" aria-label="Close photo">×</button>
   <div class="polaroid-large"><img id="lightboxImage" alt="Our memory"><p id="lightboxCaption"></p></div>
 </div>
-<audio id="bgMusic" loop preload="none"><source src="assets/music.mp3" type="audio/mpeg"></audio>
+<audio id="bgMusic" preload="none"><source src="assets/music.mp3" type="audio/mpeg"></audio>
 <button class="music" id="musicBtn" aria-label="Open music player">♫ Music: OFF</button>
 
 <script>
@@ -413,74 +545,146 @@ function updateOneCountdown(target, prefix, messageId, celebration) {
     }
   });
 }
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let tapHeartsOn = true;
+const myBirthdayTarget = new Date("2027-01-12T00:00:00"); // 28 Poush 2083 BS
+const relationshipStart = new Date("2026-10-07T00:00:00");
+const MY_BIRTHDAY_MESSAGE = "Today the whole little world celebrates you. Here's to a year full of laughter, love and lovely memories. 🎉"; // edit me
+document.getElementById("myBirthdayDate").textContent = formatDate(myBirthdayTarget) + " · 28 Poush 2083 BS";
+document.getElementById("myBdText").textContent = MY_BIRTHDAY_MESSAGE;
+document.getElementById("jStartDate").textContent = formatDate(relationshipStart);
+
+const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt) n.textContent = txt; return n; };
+const sameDay = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+const seen = k => { try { if (sessionStorage.getItem(k)) return true; sessionStorage.setItem(k, "1"); } catch (e) {} return false; };
+
+/* THEMES: n=name, fx=falling decoration, b=[bg1,bg2,bg3], a/a2=accents, ink=text on cards, t=titles, x=text on page */
+const T = (n, fx, b, a, a2, ink, t, x) => ({ n, fx, b, a, a2, ink, t, x });
+const MONTH_THEMES = [
+  T("Winter Love", "❄", ["#f2f8ff", "#d9e9fa", "#fbfdff"], "#6b9bd2", "#3f72b4", "#2f4a68", "#3f72b4", "#4d6b8c"),
+  T("Valentine's Memories", "♥", ["#fff0f3", "#ffd0dc", "#fff6f8"], "#e0507a", "#b0123f", "#6b1e36", "#b0123f", "#8a3550"),
+  T("Spring Blossoms", "🌸", ["#f7f0ff", "#e6d8fb", "#fff1f7"], "#a97fd6", "#7e55b8", "#4d3a6b", "#7e55b8", "#6a5488"),
+  T("Cherry Blossom", "🌸", ["#fffaf2", "#ffe3ec", "#fff7f0"], "#f08ab0", "#d4608c", "#6b3a4a", "#d4608c", "#8a5566"),
+  T("Garden of Memories", "🌼", ["#f1fbf4", "#d7f2df", "#fbfff9"], "#5fbf8a", "#2f9462", "#2f5a43", "#2f9462", "#487a5f"),
+  T("Rainy Day Memories", "rain", ["#eef2f7", "#cfdbe8", "#f6f8fb"], "#6f8fb3", "#476a92", "#34485e", "#476a92", "#52687f"),
+  T("Monsoon Romance", "rain", ["#1f2a4d", "#3a3f7a", "#2a2f5c"], "#a78bfa", "#6d5bd6", "#2c2a52", "#e6dcff", "#cfc8f5"),
+  T("Golden Memories", "✦", ["#fff4e6", "#ffdcb8", "#fff9ef"], "#e6a23c", "#d4781c", "#6b4420", "#c9741a", "#8a5f36"),
+  T("Autumn Letters", "🍂", ["#fff6ea", "#f3d2a8", "#fbf0e0"], "#d9822b", "#a9531a", "#5a3a22", "#a9531a", "#7a5636"),
+  T("Our Anniversary Month", "✨", ["#fff3f0", "#f6d2cc", "#fff8f3"], "#d98c92", "#b76e79", "#6b3a40", "#a8566a", "#85505a"),
+  T("Cosy Love", "✦", ["#f6ede0", "#e3cfb4", "#faf3e8"], "#a9744f", "#7a4a2c", "#4e3524", "#7a4a2c", "#6e5038"),
+  T("Winter Wonderland", "❄", ["#101a3a", "#243a6e", "#16224a"], "#b8c6e6", "#6f86c4", "#23305a", "#e8eefc", "#c6d2ee")
+];
+const SPECIAL_THEMES = { // celebration days override the month theme
+  bday: T("Sowikshya's Birthday", "✦", ["#fff9e7", "#ffe9b5", "#fff3d5"], "#ff9a32", "#ed8c25", "#754322", "#d47718", "#92516d"),
+  mybday: T("Someone Special's Birthday", "⭐", ["#e9fbf7", "#cdeee8", "#f4f0ff"], "#2bb5a0", "#5a4fcf", "#2a3a5a", "#4a3fb5", "#3d5a6b"),
+  anniv: T("Our Anniversary", "♥", ["#fff8fd", "#f8dff0", "#fff2fa"], "#e75b9a", "#b52f72", "#71304e", "#bd4388", "#92516d")
+};
+function themeVars(node, t) {
+  const s = node.style;
+  s.setProperty("--bg", "linear-gradient(160deg," + t.b[0] + "," + t.b[1] + " 48%," + t.b[2] + ")");
+  s.setProperty("--acc", t.a); s.setProperty("--pink", t.a); s.setProperty("--acc2", t.a2);
+  s.setProperty("--ink", t.ink); s.setProperty("--ttl", t.t); s.setProperty("--txt", t.x); s.setProperty("--line", t.b[1]);
+}
+let activeTheme = "", ambTimer = 0;
+function themeKey(now) {
+  if (sameDay(now, myBirthdayTarget)) return "mybday";
+  if (sameDay(now, birthdayTarget)) return "bday";
+  if (sameDay(now, anniversaryTarget)) return "anniv";
+  return String(now.getMonth());
+}
+function applyTheme(now) {
+  const key = themeKey(now);
+  if (key === activeTheme) return;
+  const first = !activeTheme;
+  activeTheme = key;
+  const t = SPECIAL_THEMES[key] || MONTH_THEMES[+key];
+  themeVars(document.body, t);
+  document.body.dataset.theme = key;
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", t.b[0]);
+  if (!first && !reduceMotion) { document.documentElement.classList.remove("tfade"); void document.documentElement.offsetWidth; document.documentElement.classList.add("tfade"); }
+  setAmbient(t.fx);
+  markCurrentChapter();
+}
+/* One interval at a time, capped particle count, paused when the tab is hidden. */
+function setAmbient(fx) {
+  clearInterval(ambTimer);
+  document.querySelectorAll(".amb").forEach(n => n.remove());
+  if (reduceMotion) return;
+  ambTimer = setInterval(() => {
+    if (document.hidden || document.querySelectorAll(".amb").length > 14) return;
+    const p = el("span", "amb" + (fx === "rain" ? " rain" : ""), fx === "rain" ? "" : fx);
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.fontSize = (14 + Math.random() * 14) + "px";
+    p.style.setProperty("--dx", (Math.random() * 120 - 60) + "px");
+    p.style.setProperty("--rot", (Math.random() * 360 - 180) + "deg");
+    p.style.animationDuration = (fx === "rain" ? 1 + Math.random() : 7 + Math.random() * 6) + "s";
+    p.addEventListener("animationend", () => p.remove(), { once: true });
+    document.body.appendChild(p);
+  }, 900);
+}
+
+/* Elapsed time with calendar-aware years/months/days (handles leap years and month lengths). */
+function elapsed(start, now) {
+  if (now < start) return null;
+  let y = now.getFullYear() - start.getFullYear(), m = now.getMonth() - start.getMonth(), d = now.getDate() - start.getDate();
+  const sod = x => x.getHours() * 3600 + x.getMinutes() * 60 + x.getSeconds();
+  let s = sod(now) - sod(start);
+  let days = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(start.getFullYear(), start.getMonth(), start.getDate())) / 864e5);
+  if (s < 0) { s += 86400; d--; days--; }
+  let ref = now.getMonth();
+  while (d < 0) { ref--; d += new Date(now.getFullYear(), ref + 1, 0).getDate(); m--; }
+  while (m < 0) { m += 12; y--; }
+  return { y, m, d, days, tm: y * 12 + m, h: Math.floor(s / 3600), mi: Math.floor(s % 3600 / 60), sc: s % 60 };
+}
+function setTick(id, text) {
+  const n = document.getElementById(id);
+  if (n.textContent === text) return;
+  n.textContent = text; n.classList.remove("tick"); void n.offsetWidth; n.classList.add("tick");
+}
+function updateJourney(now) {
+  const e = elapsed(relationshipStart, now) || { y: 0, m: 0, d: 0, days: 0, tm: 0, h: 0, mi: 0, sc: 0 };
+  const u = (n, w) => n + " " + w + (n === 1 ? "" : "s");
+  document.getElementById("jYmd").textContent = u(e.y, "year") + ", " + u(e.m, "month") + ", " + u(e.d, "day");
+  document.getElementById("jDays").textContent = e.days;
+  document.getElementById("jMonths").textContent = e.tm;
+  setTick("j-d", String(e.days)); setTick("j-h", String(e.h).padStart(2, "0"));
+  setTick("j-mi", String(e.mi).padStart(2, "0")); setTick("j-s", String(e.sc).padStart(2, "0"));
+}
+function markTimeline(now) {
+  document.querySelectorAll(".timeline-item[data-date]").forEach(item => {
+    item.classList.toggle("future", new Date(item.dataset.date + "T00:00:00") > now);
+  });
+}
 function updateCountdowns() {
   const now = new Date();
-  updateOneCountdown(
-    birthdayTarget, "b", "birthdayMessage",
-    "Happy Birthday, Sowikshya! I hope your day is full of love and smiles. 🎂💗"
-  );
-  updateOneCountdown(
-    anniversaryTarget, "a", "anniversaryMessage",
-    "Happy First Anniversary to us! Here's to our story and the memories still to come. 💍💗"
-  );
-
-  // Birthday theme starts on Jan 29, 2027 and stays until the anniversary.
-  document.body.classList.remove("birthday-theme", "anniversary-theme");
+  updateOneCountdown(myBirthdayTarget, "m", "myBirthdayMessage", "Happy Birthday! 🎂 " + MY_BIRTHDAY_MESSAGE);
+  updateOneCountdown(birthdayTarget, "b", "birthdayMessage", "Happy Birthday, Sowikshya! I hope your day is full of love and smiles. 🎂💗");
+  updateOneCountdown(anniversaryTarget, "a", "anniversaryMessage", "Happy First Anniversary to us! Here's to our story and the memories still to come. 💍💗");
+  applyTheme(now); updateJourney(now); markTimeline(now);
   const eyebrow = document.querySelector(".hero .eyebrow");
-  if (now >= anniversaryTarget) {
-    document.body.classList.add("anniversary-theme");
-    eyebrow.textContent = "Happy First Anniversary · made with love 💍";
-  } else if (now >= birthdayTarget) {
-    document.body.classList.add("birthday-theme");
-    eyebrow.textContent = "Happy Birthday, Sowikshya · today is all about you 🎂";
-  } else {
-    eyebrow.textContent = "A little corner of the internet · made with love";
-  }
-  const anniversaryUnlocked = now >= anniversaryTarget;
-  document.getElementById("anniversaryReveal").classList.toggle("show", anniversaryUnlocked);
-  document.getElementById("anniversaryLockText").textContent = anniversaryUnlocked
+  eyebrow.textContent = sameDay(now, myBirthdayTarget) ? "Happy Birthday · a little celebration 🎂"
+    : sameDay(now, birthdayTarget) ? "Happy Birthday, Sowikshya · today is all about you 🎂"
+    : sameDay(now, anniversaryTarget) ? "Happy First Anniversary · made with love 💍"
+    : "A little corner of the internet · made with love";
+  const unlocked = now >= anniversaryTarget;
+  document.getElementById("anniversaryReveal").classList.toggle("show", unlocked);
+  document.getElementById("anniversaryLockText").textContent = unlocked
     ? "Unlocked — this memory is for us. Happy anniversary! 💗"
     : "Our anniversary memory is waiting to be unlocked. Keep counting down with me. 💗";
-  const isBirthday = now.getFullYear() === birthdayTarget.getFullYear() && now.getMonth() === birthdayTarget.getMonth() && now.getDate() === birthdayTarget.getDate();
-  if (isBirthday && !sessionStorage.getItem("rasmalaiBirthdayCelebrated")) {
-    sessionStorage.setItem("rasmalaiBirthdayCelebrated", "yes");
-    startBirthdayCelebration();
-  }
+  document.getElementById("myBdReveal").classList.toggle("show", now >= myBirthdayTarget);
+  if (sameDay(now, birthdayTarget) && !seen("rasmalaiBirthdayCelebrated")) startBirthdayCelebration();
+  if (sameDay(now, myBirthdayTarget) && !seen("myBirthdayCelebrated")) { launchConfetti(150); launchFireworks(); setTimeout(() => launchConfetti(100), 900); }
+  if (sameDay(now, anniversaryTarget) && !seen("anniversaryCelebrated")) { launchConfetti(150); launchFireworks(); for (let i = 0; i < 20; i++) makeHeart(); }
 }
 updateCountdowns();
 setInterval(updateCountdowns, 1000);
+
 
 document.getElementById("surpriseBtn").addEventListener("click", function() {
   document.getElementById("surpriseCard").classList.add("show");
   this.textContent = "Surprise opened! 💗";
   this.disabled = true;
   for (let i = 0; i < 20; i++) makeHeart();
-});
-
-const albumBtn = document.getElementById("albumBtn");
-const albumDrop = document.getElementById("albumDrop");
-albumBtn.addEventListener("click", () => {
-  const opening = !albumDrop.classList.contains("open");
-  if (opening) {
-    albumDrop.style.display = "block";
-    void albumDrop.offsetHeight;
-    albumDrop.classList.add("open");
-    albumDrop.setAttribute("aria-hidden", "false");
-    albumBtn.setAttribute("aria-expanded", "true");
-    albumBtn.textContent = "Close Our Album ♡";
-    albumDrop.querySelectorAll(".photo").forEach((card, index) => {
-      card.style.setProperty("--delay", (index * 0.12) + "s");
-      card.style.setProperty("--tilt", index % 2 ? "3deg" : "-3deg");
-    });
-  } else {
-    albumDrop.classList.remove("open");
-    albumDrop.setAttribute("aria-hidden", "true");
-    albumBtn.setAttribute("aria-expanded", "false");
-    albumBtn.textContent = "Open Our Album 💗";
-    setTimeout(() => {
-      if (!albumDrop.classList.contains("open")) albumDrop.style.display = "none";
-    }, 250);
-  }
 });
 
 function makeHeart() {
@@ -493,7 +697,7 @@ function makeHeart() {
   document.body.appendChild(heart);
   setTimeout(() => heart.remove(), 8500);
 }
-setInterval(() => { if (Math.random() > 0.4) makeHeart(); }, 1300);
+setInterval(() => { if (!document.hidden && !reduceMotion && Math.random() > 0.4) makeHeart(); }, 1300);
 
 /*
  * Detects the owner and repository from the GitHub Pages URL.
@@ -508,56 +712,39 @@ function getRepoDetails() {
   const repo = pathParts.length ? pathParts[0] : owner + ".github.io";
   return { owner, repo };
 }
-async function loadPhotoAlbum() {
-  const gallery = document.getElementById("gallery");
-  const note = document.getElementById("galleryNote");
-  const repoInfo = getRepoDetails();
-  if (!repoInfo) {
-    gallery.innerHTML = '<div class="empty">Once this page is published on GitHub Pages, photos in <strong>assets/photos/</strong> will show here automatically. 💗</div>';
-    return;
-  }
-  const apiURL = "https://api.github.com/repos/" +
-    encodeURIComponent(repoInfo.owner) + "/" +
-    encodeURIComponent(repoInfo.repo) + "/contents/assets/photos";
+/* PHOTOS: assets/photos/ is read automatically. Optional assets/photos/manifest.json avoids GitHub API limits:
+   ["a.jpg", {"file":"b.jpg","caption":"Our first walk","date":"2026-10-07"}]  (order = album order) */
+let PHOTOS = null;
+const IMG_RE = /\.(jpe?g|png|webp|gif|avif)$/i;
+function photoFromName(name, url, caption, date) {
+  const base = name.replace(/\.[^.]+$/, "");
+  const m = base.match(/^(\d{4})-(\d{2})-(\d{2})[-_ ]?(.*)$/);
+  const label = (m ? m[4] : base).replace(/[-_]/g, " ").trim();
+  return { src: url, caption: caption || label, date: date || (m ? m[1] + "-" + m[2] + "-" + m[3] : "") };
+}
+async function loadPhotoList() {
+  if (PHOTOS) return PHOTOS;
   try {
-    const response = await fetch(apiURL, {
-      headers: { "Accept": "application/vnd.github+json" }
-    });
-    if (response.status === 404) {
-      gallery.innerHTML = '<div class="empty">Your photo folder is waiting! In your repository, create <strong>assets/photos/</strong> and upload your pictures there. 📸</div>';
-      return;
+    const r = await fetch("assets/photos/manifest.json", { cache: "no-cache" });
+    if (r.ok) {
+      const data = await r.json();
+      PHOTOS = data.map(x => typeof x === "string" ? { f: x } : x).filter(x => x.f || x.file).map(x => {
+        const f = x.f || x.file;
+        return photoFromName(f, "assets/photos/" + encodeURIComponent(f), x.caption, x.date);
+      });
+      return PHOTOS;
     }
-    if (!response.ok) throw new Error("Could not load photo folder");
-    const files = await response.json();
-    const allowed = /\.(jpe?g|png|webp|gif|avif)$/i;
-    const photos = files.filter(file => file.type === "file" && allowed.test(file.name));
-    if (!photos.length) {
-      gallery.innerHTML = '<div class="empty">No photos yet 💗<br>Upload JPG, PNG, WEBP, GIF, or AVIF pictures to <strong>assets/photos/</strong> and they will appear here.</div>';
-      return;
-    }
-    gallery.innerHTML = "";
-    photos.sort((a, b) => a.name.localeCompare(b.name));
-    photos.forEach((file, index) => {
-      const card = document.createElement("div");
-      card.className = "photo";
-      card.style.setProperty("--delay", (index * 0.12) + "s");
-      card.style.setProperty("--tilt", index % 2 ? "3deg" : "-3deg");
-      const img = document.createElement("img");
-      img.loading = "lazy";
-      img.alt = "Our memory " + (index + 1);
-      img.src = file.download_url;
-      img.onerror = () => { card.innerHTML = '<p>Could not load this photo 💗</p>'; };
-      const caption = document.createElement("p");
-      caption.textContent = file.name.replace(/\.[^.]+$/, "").replace(/[-_]/g, " ");
-      card.appendChild(img);
-      card.appendChild(caption);
-      gallery.appendChild(card);
-    });
-    note.textContent = photos.length + " memory" + (photos.length === 1 ? "" : "s") + " in our album · Add more files to assets/photos/ anytime.";
-  } catch (error) {
-    gallery.innerHTML = '<div class="empty">We could not load the album right now. Check that your repository is public and the folder is named <strong>assets/photos/</strong>. Refresh the page and try again. 💗</div>';
-    note.textContent = "The album uses the GitHub public repository API; its unauthenticated request limit may apply.";
-  }
+  } catch (e) { /* no manifest: fall through to the GitHub API */ }
+  const repo = getRepoDetails();
+  if (!repo) throw new Error("local");
+  try { const c = JSON.parse(sessionStorage.getItem("rasmalaiPhotos") || "null"); if (c && Date.now() - c.t < 6e5) return (PHOTOS = c.list); } catch (e) {}
+  const r = await fetch("https://api.github.com/repos/" + encodeURIComponent(repo.owner) + "/" + encodeURIComponent(repo.repo) + "/contents/assets/photos", { headers: { "Accept": "application/vnd.github+json" } });
+  if (r.status === 404) return (PHOTOS = []);
+  if (!r.ok) throw new Error("api");
+  const files = (await r.json()).filter(f => f.type === "file" && IMG_RE.test(f.name)).sort((a, b) => a.name.localeCompare(b.name));
+  PHOTOS = files.map(f => photoFromName(f.name, f.download_url));
+  try { sessionStorage.setItem("rasmalaiPhotos", JSON.stringify({ t: Date.now(), list: PHOTOS })); } catch (e) {}
+  return PHOTOS;
 }
 
 /* PERSONAL SETTINGS — change these to make the page yours. */
@@ -606,23 +793,33 @@ giftBtn.addEventListener("click", () => {
   }
 });
 
-// Interactive Polaroid lightbox, including photos that load later from GitHub.
+// Photo lightbox, shared by the album book and the monthly chapters.
 const photoLightbox = document.getElementById("photoLightbox");
-function closeLightbox() { photoLightbox.classList.remove("show"); }
-document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
-photoLightbox.addEventListener("click", (event) => { if (event.target === photoLightbox) closeLightbox(); });
-document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeLightbox(); });
-document.getElementById("gallery").addEventListener("click", (event) => {
-  const card = event.target.closest(".photo");
-  if (!card) return;
-  const img = card.querySelector("img");
-  const caption = card.querySelector("p");
-  if (!img) return;
-  document.getElementById("lightboxImage").src = img.src;
-  document.getElementById("lightboxImage").alt = img.alt;
-  document.getElementById("lightboxCaption").textContent = caption ? caption.textContent : "Our little memory ♡";
+let lbReturn = null;
+function openLightbox(src, alt, caption) {
+  document.getElementById("lightboxImage").src = src;
+  document.getElementById("lightboxImage").alt = alt || "Our memory";
+  document.getElementById("lightboxCaption").textContent = caption || "Our little memory ♡";
+  lbReturn = document.activeElement;
   photoLightbox.classList.add("show");
-});
+  document.getElementById("lightboxClose").focus();
+}
+function closeLightbox() {
+  if (!photoLightbox.classList.contains("show")) return false;
+  photoLightbox.classList.remove("show");
+  if (lbReturn && lbReturn.focus) lbReturn.focus();
+  return true;
+}
+document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+photoLightbox.addEventListener("click", e => { if (e.target === photoLightbox) closeLightbox(); });
+function bindZoom(root) {
+  root.addEventListener("click", e => {
+    const p = e.target.closest(".pol");
+    if (!p || p.classList.contains("ph")) return;
+    const im = p.querySelector("img"), c = p.querySelector(".cap");
+    if (im) openLightbox(im.src, im.alt, c && c.textContent);
+  });
+}
 
 // Birthday cake: first tap lights candles; second tap blows them out.
 const cakeBtn = document.getElementById("cakeBtn");
@@ -637,42 +834,66 @@ cakeBtn.addEventListener("click", () => {
   if (!cakeLit) launchConfetti(45);
 });
 
-// Multi-track player: optional music-2.mp3 / music-3.mp3; missing files simply show a helpful status.
+// Music player: floating button + panel (artwork, progress, volume). Never autoplays.
 const music = document.getElementById("bgMusic");
 const musicBtn = document.getElementById("musicBtn");
-let playerOpen = false;
-const playerPanel = document.createElement("div");
-playerPanel.className = "card";
-playerPanel.style.cssText = "display:none;position:fixed;right:12px;bottom:65px;z-index:20;width:min(310px,calc(100vw - 24px));padding:16px;background:#fffafd;";
-playerPanel.innerHTML = '<div style="font-weight:bold;text-align:center;color:#c83f7d" id="trackTitle">Our song ♡</div><div class="player-controls"><button class="btn secondary" id="prevTrack">⏮</button><button class="btn" id="playPauseTrack">▶ Play</button><button class="btn secondary" id="nextTrack">⏭</button></div><p class="player-status" id="trackStatus">Add MP3 files in the assets folder.</p>';
+musicBtn.textContent = "♫"; musicBtn.setAttribute("aria-expanded", "false");
+const playerPanel = el("div", "card mplayer");
+playerPanel.setAttribute("role", "region"); playerPanel.setAttribute("aria-label", "Music player");
+playerPanel.innerHTML = '<div class="disc" id="disc" aria-hidden="true">💗</div><div class="mtitle" id="trackTitle">Our song ♡</div>' +
+  '<p class="player-status" id="trackStatus">Press play when you are ready.</p>' +
+  '<input type="range" id="seek" min="0" max="1000" value="0" aria-label="Song progress"><div class="player-status" id="trackTime">0:00</div>' +
+  '<div class="player-controls"><button class="btn secondary" id="prevTrack" aria-label="Previous track">⏮</button><button class="btn" id="playPauseTrack" aria-label="Play">▶ Play</button><button class="btn secondary" id="nextTrack" aria-label="Next track">⏭</button></div>' +
+  '<label>🔈 <input type="range" id="vol" min="0" max="100" value="80" aria-label="Volume"></label>' +
+  '<label style="margin-top:6px"><input type="checkbox" id="tapHearts" checked> Tap hearts on the background</label>';
 document.body.appendChild(playerPanel);
+const $ = id => document.getElementById(id);
+let trackLoaded = false, seeking = false, fellBack = false;
+const fmt = s => isFinite(s) ? Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0") : "0:00";
+music.volume = 0.8;
+function syncPlayState() {
+  const on = !music.paused;
+  musicBtn.classList.toggle("playing", on && !reduceMotion);
+  $("disc").classList.toggle("spin", on && !reduceMotion);
+  $("playPauseTrack").textContent = on ? "⏸ Pause" : "▶ Play";
+  $("playPauseTrack").setAttribute("aria-label", on ? "Pause" : "Play");
+  musicBtn.setAttribute("aria-label", on ? "Music playing. Open music player" : "Open music player");
+}
 function loadTrack(index, autoplay) {
   currentTrack = (index + MUSIC_TRACKS.length) % MUSIC_TRACKS.length;
+  trackLoaded = true;
   music.src = MUSIC_TRACKS[currentTrack].src;
-  document.getElementById("trackTitle").textContent = MUSIC_TRACKS[currentTrack].title;
-  document.getElementById("trackStatus").textContent = "Track " + (currentTrack + 1) + " of " + MUSIC_TRACKS.length;
-  if (autoplay) music.play().then(() => { musicBtn.textContent = "♫ Music: ON"; document.getElementById("playPauseTrack").textContent = "⏸ Pause"; }).catch(() => {
-    document.getElementById("trackStatus").textContent = "Couldn't play this file. Check that " + MUSIC_TRACKS[currentTrack].src + " exists.";
-  });
+  $("trackTitle").textContent = MUSIC_TRACKS[currentTrack].title;
+  $("disc").textContent = MUSIC_TRACKS[currentTrack].art || "💗";
+  $("trackStatus").textContent = "Track " + (currentTrack + 1) + " of " + MUSIC_TRACKS.length;
+  $("seek").value = 0;
+  if (autoplay) music.play().catch(() => { $("trackStatus").textContent = "Couldn't play " + MUSIC_TRACKS[currentTrack].src + ". Check that the file exists."; });
 }
-musicBtn.addEventListener("click", async () => {
-  playerOpen = !playerOpen;
-  playerPanel.style.display = playerOpen ? "block" : "none";
-  if (!playerOpen) return;
-  if (!music.src || !music.src.includes(MUSIC_TRACKS[currentTrack].src.split("/").pop())) loadTrack(currentTrack, false);
-  document.getElementById("playPauseTrack").textContent = music.paused ? "▶ Play" : "⏸ Pause";
+musicBtn.addEventListener("click", () => {
+  const open = playerPanel.classList.toggle("open");
+  musicBtn.setAttribute("aria-expanded", String(open));
+  if (open && !trackLoaded) loadTrack(currentTrack, false);
 });
-document.getElementById("playPauseTrack").addEventListener("click", async () => {
-  if (music.paused) {
-    try { await music.play(); musicBtn.textContent = "♫ Music: ON"; document.getElementById("playPauseTrack").textContent = "⏸ Pause"; document.getElementById("trackStatus").textContent = MUSIC_TRACKS[currentTrack].title; }
-    catch (error) { document.getElementById("trackStatus").textContent = "Add " + MUSIC_TRACKS[currentTrack].src + " to your GitHub assets folder."; }
-  } else { music.pause(); musicBtn.textContent = "♫ Music: OFF"; document.getElementById("playPauseTrack").textContent = "▶ Play"; }
+$("playPauseTrack").addEventListener("click", async () => {
+  if (!trackLoaded) loadTrack(currentTrack, false);
+  if (music.paused) { try { await music.play(); $("trackStatus").textContent = MUSIC_TRACKS[currentTrack].title; } catch (e) { $("trackStatus").textContent = "Add " + MUSIC_TRACKS[currentTrack].src + " to your GitHub assets folder."; } }
+  else music.pause();
 });
-document.getElementById("nextTrack").addEventListener("click", () => loadTrack(currentTrack + 1, !music.paused));
-document.getElementById("prevTrack").addEventListener("click", () => loadTrack(currentTrack - 1, !music.paused));
-music.addEventListener("ended", () => { if (!music.loop) loadTrack(currentTrack + 1, true); });
+$("nextTrack").addEventListener("click", () => { fellBack = false; loadTrack(currentTrack + 1, !music.paused); });
+$("prevTrack").addEventListener("click", () => { fellBack = false; loadTrack(currentTrack - 1, !music.paused); });
+music.addEventListener("play", syncPlayState);
+music.addEventListener("pause", syncPlayState);
+music.addEventListener("timeupdate", () => { if (!seeking && music.duration) $("seek").value = Math.round(music.currentTime / music.duration * 1000); $("trackTime").textContent = fmt(music.currentTime) + " / " + fmt(music.duration); });
+$("seek").addEventListener("input", () => { seeking = true; if (music.duration) music.currentTime = $("seek").value / 1000 * music.duration; });
+$("seek").addEventListener("change", () => { seeking = false; });
+$("vol").addEventListener("input", () => { music.volume = $("vol").value / 100; });
+$("tapHearts").addEventListener("change", e => { tapHeartsOn = e.target.checked; });
+music.addEventListener("ended", () => { fellBack = false; loadTrack(currentTrack + 1, true); });
 music.addEventListener("error", () => {
-  if (playerOpen) document.getElementById("trackStatus").textContent = "Add " + MUSIC_TRACKS[currentTrack].src + " to your repository's assets folder.";
+  if (!trackLoaded) return;
+  if (currentTrack !== 0 && !fellBack) { fellBack = true; loadTrack(0, true); return; } // missing optional track: go back to the first song once
+  $("trackStatus").textContent = "Add " + MUSIC_TRACKS[currentTrack].src + " to your repository's assets folder.";
+  syncPlayState();
 });
 
 // Voice note status
@@ -719,11 +940,11 @@ function startBirthdayCelebration() {
 let lastTrailAt = 0;
 function heartTrail(x, y) {
   const now = Date.now();
-  if (now - lastTrailAt < 90) return;
+  if (!tapHeartsOn || reduceMotion || now - lastTrailAt < 90) return;
   lastTrailAt = now;
   const heart = document.createElement("span");
   heart.textContent = Math.random() > .45 ? "♡" : "♥";
-  heart.style.cssText = "position:fixed;left:" + x + "px;top:" + y + "px;z-index:45;pointer-events:none;color:#ed5796;font-size:" + (12 + Math.random() * 12) + "px;transition:transform .8s ease,opacity .8s ease;opacity:.95";
+  heart.style.cssText = "position:fixed;left:" + x + "px;top:" + y + "px;z-index:45;pointer-events:none;color:var(--acc);font-size:" + (12 + Math.random() * 12) + "px;transition:transform .8s ease,opacity .8s ease;opacity:.95";
   document.body.appendChild(heart);
   requestAnimationFrame(() => { heart.style.transform = "translateY(-26px) scale(1.5) rotate(15deg)"; heart.style.opacity = "0"; });
   setTimeout(() => heart.remove(), 900);
@@ -848,8 +1069,153 @@ async function loadVideoAlbum() {
   showStep(0);
 })();
 
-loadPhotoAlbum();
+/* ===== MONTHLY CHAPTERS =====
+   Add memories by filling CHAPTERS, e.g. (0 = January ... 11 = December):
+   CHAPTERS[9] = { intro: "...", memory: "...", photos: [{ src: "assets/photos/2026-10-07-first.jpg", caption: "..." }] };  */
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const CHAPTERS = {};
+function makePol(src, cap, date, i) {
+  const p = el("button", "pol"); p.type = "button";
+  p.style.setProperty("--r", (i % 2 ? 2.2 : -2.2) + "deg"); p.style.setProperty("--d", i);
+  p.setAttribute("aria-label", "Zoom photo: " + (cap || "memory"));
+  const img = document.createElement("img"); img.loading = "lazy"; img.alt = cap || "Our memory"; img.src = src;
+  img.addEventListener("error", () => { img.replaceWith(el("span", "miss", "📷 This photo could not be loaded")); p.classList.add("ph"); }, { once: true });
+  p.append(img, el("span", "cap", cap || ""));
+  if (date) p.appendChild(el("span", "stamp", date));
+  return p;
+}
+function markCurrentChapter() {
+  const cur = new Date().getMonth();
+  document.querySelectorAll("#chapterTabs button").forEach(b => b.classList.toggle("cur", +b.dataset.i === cur));
+}
+function initChapters() {
+  const tabs = $("chapterTabs"), panel = $("chapterPanel");
+  MONTHS.forEach((m, i) => {
+    const b = el("button", "", m.slice(0, 3)); b.type = "button"; b.dataset.i = i;
+    b.setAttribute("role", "tab"); b.setAttribute("aria-label", m + " chapter"); tabs.appendChild(b);
+  });
+  function show(i, scroll) {
+    const t = MONTH_THEMES[i], c = CHAPTERS[i] || {};
+    tabs.querySelectorAll("button").forEach(b => { const on = +b.dataset.i === i; b.classList.toggle("sel", on); b.setAttribute("aria-selected", String(on)); if (on && scroll) b.scrollIntoView({ inline: "center", block: "nearest" }); });
+    themeVars(panel, t);
+    const pols = el("div", "cpols");
+    const photos = c.photos && c.photos.length ? c.photos : [{ ph: 1, caption: "Photo coming soon ♡" }, { ph: 1, caption: "A caption goes here ✍️" }];
+    photos.forEach((ph, k) => {
+      if (ph.ph) { const p = el("div", "pol ph"); p.style.setProperty("--r", (k % 2 ? 2.2 : -2.2) + "deg"); p.append(el("span", "miss", "📷"), el("span", "cap", ph.caption)); pols.appendChild(p); }
+      else pols.appendChild(makePol(ph.src, ph.caption, ph.date, k));
+    });
+    panel.replaceChildren(el("h3", "", MONTHS[i]), el("p", "theme-name", t.n),
+      el("p", "", c.intro || "A new page in our scrapbook, waiting for our moments."), pols,
+      el("p", "", c.memory || "A little space for this month's memory. ♡"));
+  }
+  tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(+b.dataset.i, true); });
+  bindZoom(panel);
+  show(new Date().getMonth(), false); markCurrentChapter();
+}
+
+/* ===== ALBUM BOOK ===== */
+const BOOK = { pages: [], i: -1, busy: false, open: false, sound: false, ac: null, ready: null };
+const STICKERS = ["🌸", "💗", "✨", "🧸", "🎀", "🦋", "⭐", "🍓"], LAYOUTS = [1, 2, 1, 3, 2];
+function swish() {
+  if (!BOOK.sound) return;
+  try {
+    const A = BOOK.ac || (BOOK.ac = new (window.AudioContext || window.webkitAudioContext)());
+    const len = A.sampleRate * 0.25, buf = A.createBuffer(1, len, A.sampleRate), d = buf.getChannelData(0);
+    for (let k = 0; k < len; k++) d[k] = (Math.random() * 2 - 1) * (1 - k / len) * 0.25;
+    const s = A.createBufferSource(), f = A.createBiquadFilter(); f.type = "highpass"; f.frequency.value = 1800;
+    s.buffer = buf; s.connect(f).connect(A.destination); s.start();
+  } catch (e) { /* sound is optional */ }
+}
+function buildPages(list, err) {
+  const pages = [{ t: "intro" }];
+  if (err || !list.length) pages.push({ t: "empty", err });
+  else { let k = 0, li = 0; while (k < list.length) { const n = Math.min(LAYOUTS[li++ % LAYOUTS.length], list.length - k); pages.push({ t: "photos", items: list.slice(k, k + n), n, first: k }); k += n; } }
+  pages.push({ t: "end" });
+  return pages;
+}
+function renderPage(idx) {
+  const p = BOOK.pages[idx], pg = el("div", "pg");
+  if (p.t === "intro") {
+    const c = el("div", "pgc"); c.append(el("h3", "", "Our Little Memories"), el("p", "hand", "pages of us, kept safe in one place"), el("p", "hand", "since 7 October 2026 ♡"), el("p", "hand", "turn the page →"));
+    pg.appendChild(c);
+  } else if (p.t === "photos") {
+    const w = el("div", "pgp n" + p.n);
+    p.items.forEach((it, k) => w.appendChild(makePol(it.src, it.caption, it.date, p.first + k + idx)));
+    pg.appendChild(w);
+  } else if (p.t === "empty") {
+    const c = el("div", "pgc"); c.append(el("h3", "", "Soon ♡"), el("p", "hand", p.err ? "The photos couldn't be loaded just now. Check that the repository is public and refresh." : "Upload pictures to assets/photos/ on GitHub and they will appear here."));
+    pg.appendChild(c);
+  } else {
+    const c = el("div", "pgc"); c.append(el("h3", "", "To be continued…"), el("p", "hand", "more pages are still being written ♡"));
+    const b = el("button", "btn", "Close the album 💗"); b.type = "button"; b.addEventListener("click", closeBook, { once: true }); c.appendChild(b);
+    pg.appendChild(c);
+  }
+  pg.append(el("span", "stk s1", STICKERS[idx % 8]), el("span", "stk s2", STICKERS[(idx * 3 + 2) % 8]), el("div", "pgn", "♡ " + (idx + 1) + " ♡"));
+  return pg;
+}
+function showPage(to, instant) {
+  if (to < 0 || to >= BOOK.pages.length || BOOK.busy) return;
+  const stage = $("bookPages"), old = stage.lastElementChild, n = renderPage(to), dir = to > BOOK.i ? 1 : -1;
+  BOOK.i = to;
+  if (!old || instant || reduceMotion) stage.replaceChildren(n);
+  else {
+    BOOK.busy = true; swish();
+    if (dir > 0) { stage.insertBefore(n, old); old.classList.add("out"); } else { n.classList.add("in"); stage.appendChild(n); }
+    setTimeout(() => { old.remove(); BOOK.busy = false; }, 670);
+  }
+  $("bookCount").textContent = "Page " + (to + 1) + " of " + BOOK.pages.length;
+  $("bookPrev").disabled = to === 0; $("bookNext").disabled = to === BOOK.pages.length - 1;
+}
+function openBook() {
+  BOOK.open = true; BOOK.i = -1;
+  const b = $("book"); b.classList.remove("opened"); $("bookPages").replaceChildren(); b.classList.add("show");
+  document.body.style.overflow = "hidden";
+  $("albumBtn").setAttribute("aria-expanded", "true");
+  $("bookPrev").disabled = true; $("bookNext").disabled = true; $("bookCount").textContent = "";
+  BOOK.ready = loadPhotoList().then(l => buildPages(l, false), () => buildPages([], true)); // loads while the cover is shown
+  $("bookCover").focus();
+}
+async function openCover() {
+  BOOK.pages = await BOOK.ready;
+  $("book").classList.add("opened"); swish();
+  showPage(0, true);
+  $("bookNext").focus();
+}
+function closeBook() {
+  if (!BOOK.open) return;
+  BOOK.open = false; closeLightbox();
+  $("book").classList.remove("show", "opened"); document.body.style.overflow = "";
+  $("albumBtn").setAttribute("aria-expanded", "false"); $("albumBtn").focus();
+}
+function initBook() {
+  $("albumBtn").addEventListener("click", openBook);
+  $("bookCover").addEventListener("click", openCover);
+  $("bookClose").addEventListener("click", closeBook);
+  $("bookNext").addEventListener("click", () => showPage(BOOK.i + 1));
+  $("bookPrev").addEventListener("click", () => showPage(BOOK.i - 1));
+  $("bookSound").addEventListener("click", e => {
+    BOOK.sound = !BOOK.sound; e.currentTarget.textContent = BOOK.sound ? "🔊" : "🔇";
+    e.currentTarget.setAttribute("aria-pressed", String(BOOK.sound)); e.currentTarget.setAttribute("aria-label", "Page-turn sound: " + (BOOK.sound ? "on" : "off")); swish();
+  });
+  bindZoom($("bookPages"));
+  let x0 = null;
+  $("bookStage").addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  $("bookStage").addEventListener("touchend", e => {
+    if (x0 === null || !$("book").classList.contains("opened")) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) showPage(BOOK.i + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") { if (!closeLightbox()) closeBook(); return; }
+    if (!BOOK.open || photoLightbox.classList.contains("show") || !$("book").classList.contains("opened")) return;
+    if (e.key === "ArrowRight") showPage(BOOK.i + 1); else if (e.key === "ArrowLeft") showPage(BOOK.i - 1);
+  });
+}
+
+initChapters();
+initBook();
 loadVideoAlbum();
+
 </script>
 </body>
 </html>
