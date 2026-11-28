@@ -1078,8 +1078,12 @@ function makePol(src, cap, date, i) {
   const p = el("button", "pol"); p.type = "button";
   p.style.setProperty("--r", (i % 2 ? 2.2 : -2.2) + "deg"); p.style.setProperty("--d", i);
   p.setAttribute("aria-label", "Zoom photo: " + (cap || "memory"));
-  const img = document.createElement("img"); img.loading = "lazy"; img.alt = cap || "Our memory"; img.src = src;
-  img.addEventListener("error", () => { img.replaceWith(el("span", "miss", "📷 This photo could not be loaded")); p.classList.add("ph"); }, { once: true });
+  const img = document.createElement("img"); img.decoding = "async"; img.alt = cap || "Our memory"; img.src = src;
+  let tries = 0;
+  img.addEventListener("error", () => {
+    if (tries++ < 2) { setTimeout(() => { img.src = src + (src.includes("?") ? "&" : "?") + "r=" + Date.now(); }, 400 * tries); return; } // retry transient failures
+    img.replaceWith(el("span", "miss", "📷 This photo could not be loaded")); p.classList.add("ph");
+  });
   p.append(img, el("span", "cap", cap || ""));
   if (date) p.appendChild(el("span", "stamp", date));
   return p;
@@ -1116,6 +1120,12 @@ function initChapters() {
 /* ===== ALBUM BOOK ===== */
 const BOOK = { pages: [], i: -1, busy: false, open: false, sound: false, ac: null, ready: null };
 const STICKERS = ["🌸", "💗", "✨", "🧸", "🎀", "🦋", "⭐", "🍓"], LAYOUTS = [1, 2, 1, 3, 2];
+const PRELOADED = new Set();
+function preloadPages(from, to) {
+  for (let k = Math.max(0, from); k <= Math.min(BOOK.pages.length - 1, to); k++) {
+    (BOOK.pages[k].items || []).forEach(it => { if (!PRELOADED.has(it.src)) { PRELOADED.add(it.src); const im = new Image(); im.decoding = "async"; im.src = it.src; } });
+  }
+}
 function swish() {
   if (!BOOK.sound) return;
   try {
@@ -1157,6 +1167,7 @@ function showPage(to, instant) {
   if (to < 0 || to >= BOOK.pages.length || BOOK.busy) return;
   const stage = $("bookPages"), old = stage.lastElementChild, n = renderPage(to), dir = to > BOOK.i ? 1 : -1;
   BOOK.i = to;
+  preloadPages(to - 1, to + 3);
   if (!old || instant || reduceMotion) stage.replaceChildren(n);
   else {
     BOOK.busy = true; swish();
@@ -1177,6 +1188,7 @@ function openBook() {
 }
 async function openCover() {
   BOOK.pages = await BOOK.ready;
+  preloadPages(1, 3);
   $("book").classList.add("opened"); swish();
   showPage(0, true);
   $("bookNext").focus();
