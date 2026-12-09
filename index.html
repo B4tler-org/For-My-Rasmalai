@@ -215,7 +215,7 @@ h1{color:var(--ttl)}h1 span{color:var(--acc)}
 .chips button.cur:after{content:"♥";position:absolute;top:-5px;right:3px;font-size:13px;color:var(--acc)}
 .cpanel{border-radius:24px;padding:20px 14px;background:var(--bg);color:var(--ink);border:1px solid #fff;box-shadow:var(--shadow);animation:appear .5s ease}
 .cpanel h3{font:700 clamp(30px,9vw,38px)/1.1 var(--hand);color:var(--ttl);margin:0;text-align:center}
-.cpanel p{font:14px/1.8 Arial,sans-serif;margin:8px 4px;text-align:center}.cpanel .theme-name{font:700 20px var(--hand);color:var(--acc2)}
+.cpanel p{font:14px/1.8 Arial,sans-serif;margin:8px 4px;text-align:center;color:var(--txt)}.cpanel .theme-name{font:700 22px var(--hand);color:var(--acc)}
 .cpols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 4px}
 .cpols .pol img,.cpols .miss{aspect-ratio:1}
 /* polaroids (album + chapters) */
@@ -722,6 +722,16 @@ function photoFromName(name, url, caption, date) {
   const label = (m ? m[4] : base).replace(/[-_]/g, " ").trim();
   return { src: url, caption: caption || label, date: date || (m ? m[1] + "-" + m[2] + "-" + m[3] : "") };
 }
+function monthFromFolder(name) { // "December", "dec", "12", "12-December" -> 0..11, else -1
+  const l = name.toLowerCase().trim(), n = /^(\d{1,2})(\D|$)/.exec(l);
+  if (n && +n[1] >= 1 && +n[1] <= 12) return +n[1] - 1;
+  return MONTHS.findIndex(m => m.toLowerCase() === l || m.slice(0, 3).toLowerCase() === l);
+}
+function photoAt(path, caption, date) { // path relative to assets/photos/, e.g. "December/us.jpg"
+  const parts = path.split("/"), p = photoFromName(parts[parts.length - 1], "assets/photos/" + parts.map(encodeURIComponent).join("/"), caption, date);
+  p.m = parts.length > 1 ? monthFromFolder(parts[0]) : -1;
+  return p;
+}
 async function loadPhotoList() {
   if (PHOTOS) return PHOTOS;
   try {
@@ -730,20 +740,22 @@ async function loadPhotoList() {
       const data = await r.json();
       PHOTOS = data.map(x => typeof x === "string" ? { f: x } : x).filter(x => x.f || x.file).map(x => {
         const f = x.f || x.file;
-        return photoFromName(f, "assets/photos/" + encodeURIComponent(f), x.caption, x.date);
+        return photoAt(f, x.caption, x.date);
       });
       return PHOTOS;
     }
   } catch (e) { /* no manifest: fall through to the GitHub API */ }
   const repo = getRepoDetails();
   if (!repo) throw new Error("local");
-  try { const c = JSON.parse(sessionStorage.getItem("rasmalaiPhotos") || "null"); if (c && Date.now() - c.t < 6e5) return (PHOTOS = c.list); } catch (e) {}
-  const r = await fetch("https://api.github.com/repos/" + encodeURIComponent(repo.owner) + "/" + encodeURIComponent(repo.repo) + "/contents/assets/photos", { headers: { "Accept": "application/vnd.github+json" } });
+  try { const c = JSON.parse(sessionStorage.getItem("rasmalaiPhotos2") || "null"); if (c && Date.now() - c.t < 6e5) return (PHOTOS = c.list); } catch (e) {}
+  // One API call lists assets/photos/ AND its month folders (assets/photos/December/...).
+  const r = await fetch("https://api.github.com/repos/" + encodeURIComponent(repo.owner) + "/" + encodeURIComponent(repo.repo) + "/git/trees/HEAD?recursive=1", { headers: { "Accept": "application/vnd.github+json" } });
   if (r.status === 404) return (PHOTOS = []);
   if (!r.ok) throw new Error("api");
-  const files = (await r.json()).filter(f => f.type === "file" && IMG_RE.test(f.name)).sort((a, b) => a.name.localeCompare(b.name));
-  PHOTOS = files.map(f => photoFromName(f.name, f.download_url));
-  try { sessionStorage.setItem("rasmalaiPhotos", JSON.stringify({ t: Date.now(), list: PHOTOS })); } catch (e) {}
+  const prefix = "assets/photos/";
+  PHOTOS = ((await r.json()).tree || []).filter(t => t.type === "blob" && t.path.startsWith(prefix) && IMG_RE.test(t.path))
+    .map(t => photoAt(t.path.slice(prefix.length))).sort((a, b) => (a.m - b.m) || a.src.localeCompare(b.src));
+  try { sessionStorage.setItem("rasmalaiPhotos2", JSON.stringify({ t: Date.now(), list: PHOTOS })); } catch (e) {}
   return PHOTOS;
 }
 
@@ -1070,7 +1082,7 @@ async function loadVideoAlbum() {
 })();
 
 /* ===== MONTHLY CHAPTERS =====
-   AUTOMATIC: name a photo like 2026-10-07-first-walk.jpg (or give "date" in manifest.json) and it appears in the October chapter and in the album.
+   AUTOMATIC: put photos in assets/photos/<Month>/ (e.g. assets/photos/December/us.jpg) and they appear in that month. Or name a photo like 2026-10-07-first-walk.jpg (or give "date" in manifest.json) and it appears in the October chapter and in the album.
    MANUAL (optional): add text/extra photos by filling CHAPTERS, e.g. (0 = January ... 11 = December):
    CHAPTERS[9] = { intro: "...", memory: "...", photos: [{ src: "assets/photos/2026-10-07-first.jpg", caption: "..." }] };  */
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -1080,7 +1092,7 @@ function prettyDate(d) {
   return m ? (+m[3]) + " " + MONTHS[+m[2] - 1].slice(0, 3) + " " + m[1] : (d || "");
 }
 function autoPhotos(i) { // photos whose date (filename 2026-10-07-name.jpg, or manifest "date") falls in month i
-  return (PHOTOS || []).filter(p => p.date && +p.date.slice(5, 7) - 1 === i);
+  return (PHOTOS || []).filter(p => p.m >= 0 ? p.m === i : (p.date && +p.date.slice(5, 7) - 1 === i));
 }
 function makePol(src, cap, date, i) {
   const p = el("button", "pol"); p.type = "button";
