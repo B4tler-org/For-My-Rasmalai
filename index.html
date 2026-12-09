@@ -1070,10 +1070,18 @@ async function loadVideoAlbum() {
 })();
 
 /* ===== MONTHLY CHAPTERS =====
-   Add memories by filling CHAPTERS, e.g. (0 = January ... 11 = December):
+   AUTOMATIC: name a photo like 2026-10-07-first-walk.jpg (or give "date" in manifest.json) and it appears in the October chapter and in the album.
+   MANUAL (optional): add text/extra photos by filling CHAPTERS, e.g. (0 = January ... 11 = December):
    CHAPTERS[9] = { intro: "...", memory: "...", photos: [{ src: "assets/photos/2026-10-07-first.jpg", caption: "..." }] };  */
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const CHAPTERS = {};
+function prettyDate(d) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || "");
+  return m ? (+m[3]) + " " + MONTHS[+m[2] - 1].slice(0, 3) + " " + m[1] : (d || "");
+}
+function autoPhotos(i) { // photos whose date (filename 2026-10-07-name.jpg, or manifest "date") falls in month i
+  return (PHOTOS || []).filter(p => p.date && +p.date.slice(5, 7) - 1 === i);
+}
 function makePol(src, cap, date, i) {
   const p = el("button", "pol"); p.type = "button";
   p.style.setProperty("--r", (i % 2 ? 2.2 : -2.2) + "deg"); p.style.setProperty("--d", i);
@@ -1085,7 +1093,7 @@ function makePol(src, cap, date, i) {
     img.replaceWith(el("span", "miss", "📷 This photo could not be loaded")); p.classList.add("ph");
   });
   p.append(img, el("span", "cap", cap || ""));
-  if (date) p.appendChild(el("span", "stamp", date));
+  if (date) p.appendChild(el("span", "stamp", prettyDate(date)));
   return p;
 }
 function markCurrentChapter() {
@@ -1098,12 +1106,15 @@ function initChapters() {
     const b = el("button", "", m.slice(0, 3)); b.type = "button"; b.dataset.i = i;
     b.setAttribute("role", "tab"); b.setAttribute("aria-label", m + " chapter"); tabs.appendChild(b);
   });
+  let sel = new Date().getMonth();
   function show(i, scroll) {
+    sel = i;
     const t = MONTH_THEMES[i], c = CHAPTERS[i] || {};
     tabs.querySelectorAll("button").forEach(b => { const on = +b.dataset.i === i; b.classList.toggle("sel", on); b.setAttribute("aria-selected", String(on)); if (on && scroll) b.scrollIntoView({ inline: "center", block: "nearest" }); });
     themeVars(panel, t);
     const pols = el("div", "cpols");
-    const photos = c.photos && c.photos.length ? c.photos : [{ ph: 1, caption: "Photo coming soon ♡" }, { ph: 1, caption: "A caption goes here ✍️" }];
+    const all = (c.photos || []).concat(autoPhotos(i));
+    const photos = all.length ? all : [{ ph: 1, caption: "Photo coming soon ♡" }, { ph: 1, caption: "A caption goes here ✍️" }];
     photos.forEach((ph, k) => {
       if (ph.ph) { const p = el("div", "pol ph"); p.style.setProperty("--r", (k % 2 ? 2.2 : -2.2) + "deg"); p.append(el("span", "miss", "📷"), el("span", "cap", ph.caption)); pols.appendChild(p); }
       else pols.appendChild(makePol(ph.src, ph.caption, ph.date, k));
@@ -1114,7 +1125,8 @@ function initChapters() {
   }
   tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(+b.dataset.i, true); });
   bindZoom(panel);
-  show(new Date().getMonth(), false); markCurrentChapter();
+  show(sel, false); markCurrentChapter();
+  loadPhotoList().then(() => show(sel, false)).catch(() => {}); // fill chapters from dated photos
 }
 
 /* ===== ALBUM BOOK ===== */
