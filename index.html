@@ -386,6 +386,24 @@ body.orbit-open .music,body.orbit-open .mplayer{z-index:30}
 @keyframes cubespin{from{transform:perspective(700px) rotateX(20deg) rotateY(0)}to{transform:perspective(700px) rotateX(380deg) rotateY(360deg)}}
 .music-on .cube{scale:calc(1 + var(--bass,0)*.25)}
 @media(prefers-reduced-motion:reduce){.timebox,.ring3d,.cube,.heart-stage .big-heart{animation:none}}
+
+/* ===== POLISH: skeleton shimmer, photo fade-in, art slots, first-time hints ===== */
+.pol img,.o-card img{opacity:0;filter:blur(10px);transition:opacity .6s ease,filter .7s ease;background:linear-gradient(100deg,#ffe1ed 30%,#fff5f9 50%,#ffe1ed 70%) 0 0/200% 100%;animation:shim 1.4s linear infinite}
+.pol img.ld,.o-card img.ld{opacity:1;filter:none;animation:none}
+@keyframes shim{to{background-position:-200% 0}}
+.book-cover.has-art{background:#7d1a2c center/cover no-repeat}
+.book-cover.has-art b,.book-cover.has-art small,.book-cover.has-art i{color:#6b1e36;text-shadow:0 1px 0 #fff8}
+.o-hint{position:absolute;left:50%;bottom:150px;translate:-50% 0;z-index:4;padding:8px 16px;border-radius:20px;background:#ffffff1f;backdrop-filter:blur(6px);font:600 13px Arial,sans-serif;letter-spacing:.5px;opacity:0;pointer-events:none;white-space:nowrap}
+.o-hint.show{animation:hint 4.5s ease both}@keyframes hint{12%,80%{opacity:1;transform:translateY(0)}0%{opacity:0;transform:translateY(10px)}100%{opacity:0}}
+
+/* ===== 3D renders (Magic Patterns) + vector art (Figma) ===== */
+.m3d{display:block;width:92px;height:92px;margin:0 auto 2px;object-fit:contain;mix-blend-mode:multiply;-webkit-mask:radial-gradient(circle,#000 56%,transparent 71%);mask:radial-gradient(circle,#000 56%,transparent 71%);animation:m3dBob 5s ease-in-out infinite;transform:perspective(500px) rotateY(calc(var(--ox,0deg)*4)) rotateX(calc(var(--oy,0deg)*4))}
+@keyframes m3dBob{50%{translate:0 -9px;rotate:3deg}}
+body[data-theme="6"] .m3d,body[data-theme="11"] .m3d,body[data-theme="vintage"] .m3d{display:none}
+.cl.bow img{width:52px;height:52px;display:block;mix-blend-mode:multiply;animation:m3dBob 4s ease-in-out infinite}
+body.has-paper .card:not(.letter){background-image:linear-gradient(#fffdf8cc,#fffdf8cc),var(--paper);background-size:auto,520px}
+body.has-paper .pg{background:linear-gradient(#fffaf0d9,#fffaf0d9),var(--paper) center/cover}
+.vec-art{width:min(300px,76%);margin:6px auto 0;display:block;color:var(--acc)}.vec-art svg{width:100%;height:auto;display:block;overflow:visible}
 </style>
 </head>
 <body>
@@ -648,6 +666,7 @@ Keep being your adorable self, my sweetest Rasmalaiii. No website could ever ful
   <div class="o-top"><button class="bk-btn" id="orbBook" aria-label="Switch to book view">📖</button><button class="bk-btn" id="orbClose" aria-label="Close the album">✕</button></div>
   <button class="bk-btn o-side l" id="orbPrev" aria-label="Previous photo">‹</button><button class="bk-btn o-side r" id="orbNext" aria-label="Next photo">›</button>
   <div class="o-info" id="orbInfo"><small id="orbNum">LOADING…</small><h3 id="orbTitle"></h3><span id="orbDate"></span></div>
+  <div class="o-hint" id="orbHint" aria-hidden="true">Drag to spin · tap a photo to zoom</div>
   <div class="o-ticks" id="orbTicks" role="slider" aria-label="Scrub through photos" tabindex="0"></div>
 </div>
 <div class="book-overlay" id="book" role="dialog" aria-modal="true" aria-label="Our scrapbook album">
@@ -903,7 +922,24 @@ function photoAt(path, caption, date) { // path relative to assets/photos/, e.g.
   p.m = parts.length > 1 ? monthFromFolder(parts[0]) : -1;
   return p;
 }
-async function loadPhotoList() {
+const USE_RESIZER = true; // true: serve small WebP copies via the free wsrv.nl image proxy (falls back to your originals). false: always load originals.
+function thumb(src, w) {
+  if (!USE_RESIZER || !/\.github\.io$/.test(location.hostname) || /^(https?:|data:|blob:)/.test(src)) return src;
+  return "https://wsrv.nl/?url=" + encodeURIComponent(new URL(src, location.href).href) + "&w=" + w + "&q=72&output=webp&we";
+}
+function setImg(im, src, w, onFail) { // small version first; if it fails, the original once; then onFail
+  const t = thumb(src, w); im.dataset.full = src; let fell = t === src;
+  im.addEventListener("error", () => { if (!fell) { fell = true; im.src = src; } else if (onFail) onFail(); });
+  im.src = t;
+}
+let PHOTOS_P = null;
+function loadPhotoList() {
+  if (PHOTOS) return Promise.resolve(PHOTOS);
+  return PHOTOS_P || (PHOTOS_P = loadPhotoListRaw().catch(e => { PHOTOS_P = null; throw e; }));
+}
+async function loadPhotoListRaw() {
+  const save = l => { try { localStorage.setItem("rasmalaiPhotos3", JSON.stringify({ t: Date.now(), list: l })); } catch (e) {} return (PHOTOS = l); };
+  try { const c = JSON.parse(localStorage.getItem("rasmalaiPhotos3") || "null"); if (c && Date.now() - c.t < 3e5) return (PHOTOS = c.list); } catch (e) {}
   if (PHOTOS) return PHOTOS;
   try {
     const r = await fetch("assets/photos/manifest.json", { cache: "no-cache" });
@@ -913,12 +949,11 @@ async function loadPhotoList() {
         const f = x.f || x.file;
         return photoAt(f, x.caption, x.date);
       });
-      return PHOTOS;
+      return save(PHOTOS);
     }
   } catch (e) { /* no manifest: fall through to the GitHub API */ }
   const repo = getRepoDetails();
   if (!repo) throw new Error("local");
-  try { const c = JSON.parse(sessionStorage.getItem("rasmalaiPhotos2") || "null"); if (c && Date.now() - c.t < 6e5) return (PHOTOS = c.list); } catch (e) {}
   // One API call lists assets/photos/ AND its month folders (assets/photos/December/...).
   const r = await fetch("https://api.github.com/repos/" + encodeURIComponent(repo.owner) + "/" + encodeURIComponent(repo.repo) + "/git/trees/HEAD?recursive=1", { headers: { "Accept": "application/vnd.github+json" } });
   if (r.status === 404) return (PHOTOS = []);
@@ -926,8 +961,7 @@ async function loadPhotoList() {
   const prefix = "assets/photos/";
   PHOTOS = ((await r.json()).tree || []).filter(t => t.type === "blob" && t.path.startsWith(prefix) && IMG_RE.test(t.path))
     .map(t => photoAt(t.path.slice(prefix.length))).sort((a, b) => (a.m - b.m) || a.src.localeCompare(b.src));
-  try { sessionStorage.setItem("rasmalaiPhotos2", JSON.stringify({ t: Date.now(), list: PHOTOS })); } catch (e) {}
-  return PHOTOS;
+  return save(PHOTOS);
 }
 
 /* PERSONAL SETTINGS — change these to make the page yours. */
@@ -980,7 +1014,8 @@ giftBtn.addEventListener("click", () => {
 const photoLightbox = document.getElementById("photoLightbox");
 let lbReturn = null, lbReset = () => {};
 function openLightbox(src, alt, caption) {
-  document.getElementById("lightboxImage").src = src;
+  const lbImg = document.getElementById("lightboxImage"), big = thumb(src, 1400);
+  lbImg.onerror = big !== src ? () => { lbImg.onerror = null; lbImg.src = src; } : null; lbImg.src = big;
   document.getElementById("lightboxImage").alt = alt || "Our memory";
   document.getElementById("lightboxCaption").textContent = caption || "Our little memory ♡";
   lbReturn = document.activeElement; lbReset();
@@ -1000,7 +1035,7 @@ function bindZoom(root) {
     const p = e.target.closest(".pol");
     if (!p || p.classList.contains("ph")) return;
     const im = p.querySelector("img"), c = p.querySelector(".cap");
-    if (im) openLightbox(im.src, im.alt, c && c.textContent);
+    if (im) openLightbox(im.dataset.full || im.src, im.alt, c && c.textContent);
   });
 }
 
@@ -1218,12 +1253,8 @@ function makePol(src, cap, date, i) {
   const p = el("button", "pol"); p.type = "button";
   p.style.setProperty("--r", (i % 2 ? 2.2 : -2.2) + "deg"); p.style.setProperty("--d", i);
   p.setAttribute("aria-label", "Zoom photo: " + (cap || "memory"));
-  const img = document.createElement("img"); img.decoding = "async"; img.alt = cap || "Our memory"; img.src = src;
-  let tries = 0;
-  img.addEventListener("error", () => {
-    if (tries++ < 2) { setTimeout(() => { img.src = src + (src.includes("?") ? "&" : "?") + "r=" + Date.now(); }, 400 * tries); return; } // retry transient failures
-    img.replaceWith(el("span", "miss", "📷 This photo could not be loaded")); p.classList.add("ph");
-  });
+  const img = document.createElement("img"); img.decoding = "async"; img.alt = cap || "Our memory";
+  setImg(img, src, 700, () => { img.replaceWith(el("span", "miss", "📷 This photo could not be loaded")); p.classList.add("ph"); });
   p.append(img, el("span", "cap", cap || ""));
   if (date) p.appendChild(el("span", "stamp", prettyDate(date)));
   return p;
@@ -1267,7 +1298,7 @@ const STICKERS = ["🌸", "💗", "✨", "🧸", "🎀", "🦋", "⭐", "🍓"],
 const PRELOADED = new Set();
 function preloadPages(from, to) {
   for (let k = Math.max(0, from); k <= Math.min(BOOK.pages.length - 1, to); k++) {
-    (BOOK.pages[k].items || []).forEach(it => { if (!PRELOADED.has(it.src)) { PRELOADED.add(it.src); const im = new Image(); im.decoding = "async"; im.src = it.src; } });
+    (BOOK.pages[k].items || []).forEach(it => { if (!PRELOADED.has(it.src)) { PRELOADED.add(it.src); const im = new Image(); im.decoding = "async"; im.src = thumb(it.src, 700); } });
   }
 }
 function swish() {
@@ -1378,10 +1409,10 @@ function initRemember() {
   loadPhotoList().then(list => {
     const strip = $("strip"), pics = list.slice(0, 3);
     if (pics.length) {
-      pics.forEach(p => { const im = document.createElement("img"); im.alt = p.caption || "Our memory"; im.src = p.src; im.decoding = "async"; im.addEventListener("error", () => im.remove(), { once: true }); strip.appendChild(im); });
+      pics.forEach(p => { const im = document.createElement("img"); im.alt = p.caption || "Our memory"; im.decoding = "async"; setImg(im, p.src, 300, () => im.remove()); strip.appendChild(im); });
       strip.appendChild(el("span", "", "photo booth ♡")); strip.hidden = false;
     }
-    if (list[0]) { const l = $("vlabel"); l.textContent = ""; l.style.backgroundImage = 'url("' + list[0].src + '")'; }
+    if (list[0]) { const l = $("vlabel"); l.textContent = ""; l.style.backgroundImage = 'url("' + thumb(list[0].src, 400) + '")'; }
   }).catch(() => {});
 }
 function initVinyl() {
@@ -1424,8 +1455,7 @@ function clSet(slot, p, delay) {
     slot.querySelectorAll("img.on").forEach(o => setTimeout(() => o.remove(), 1300));
     im.classList.add("on");
   }, delay), { once: true });
-  im.addEventListener("error", () => im.remove(), { once: true });
-  im.src = p.src; slot.appendChild(im);
+  setImg(im, p.src, 640, () => im.remove()); slot.appendChild(im);
 }
 function clBar() { const b = $("tbar"); b.classList.remove("run"); void b.offsetWidth; b.classList.add("run"); }
 function clSchedule() {
@@ -1438,6 +1468,7 @@ function clShow(i) {
   const n = CL.list.length; if (!n) return;
   CL.i = ((i % n) + n) % n;
   document.querySelectorAll("#collageStage .slot").forEach((s, k) => clSet(s, CL.list[(CL.i + k) % n], k * 350));
+  for (let k = 3; k < 6; k++) { const q = CL.list[(CL.i + k) % n]; if (q) new Image().src = thumb(q.src, 640); } // warm the next set
   clBar(); clSchedule();
 }
 function clNext(d) { const n = CL.list.length; clShow(CL.i + d * (n >= 6 ? 3 : 1)); }
@@ -1471,7 +1502,7 @@ function initCollage() {
     const now = Date.now();
     if (now - tapT < 300) { clearTimeout(tapTimer); tapT = 0; heartBurst(e.clientX, e.clientY); return; }
     tapT = now; const s = e.target.closest(".slot");
-    tapTimer = setTimeout(() => { const im = s && s.querySelector("img.on"); if (im) openLightbox(im.src, im.alt, im.dataset.cap); }, 300);
+    tapTimer = setTimeout(() => { const im = s && s.querySelector("img.on"); if (im) openLightbox(im.dataset.full || im.src, im.alt, im.dataset.cap); }, 300);
   });
   // swipe the collage, keys, parallax (pointer + tilt)
   let x0 = null;
@@ -1516,7 +1547,7 @@ function initFlow() {
   }, { passive: true });
 }
 /* ===== 3D ORBIT ALBUM ===== */
-const OR = { on: false, cards: [], items: [], pos: 0, target: 0, raf: 0, act: -1, idle: 0, auto: 0, drag: false };
+const OR = { on: false, cards: [], items: [], pos: 0, target: 0, raf: 0, act: -1, idle: 0, auto: 0, drag: false, tm: [] };
 const ORB_COLORS = ["#ff4d6d", "#ffd23f", "#3a86ff", "#8338ec", "#06d6a0", "#ff7b00"];
 function orbInfo(i) {
   const p = OR.items[i], n = OR.items.length;
@@ -1526,15 +1557,16 @@ function orbInfo(i) {
   const box = $("orbInfo"); box.classList.remove("o-in"); void box.offsetWidth; box.classList.add("o-in");
 }
 function orbBuild(list) {
-  const stage = $("orbStage"); stage.replaceChildren(); OR.cards = []; $("orbTicks").replaceChildren(); OR.act = -1;
+  const stage = $("orbStage"); stage.replaceChildren(); OR.tm.forEach(clearTimeout); OR.tm = []; OR.cards = []; $("orbTicks").replaceChildren(); OR.act = -1;
   if (!list.length) { OR.items = []; $("orbNum").textContent = "NO PHOTOS YET"; $("orbTitle").textContent = "Soon ♡"; $("orbDate").textContent = "Upload pictures to assets/photos/"; return; }
   let items = list.length > 16 ? Array.from({ length: 16 }, (_, k) => list[Math.floor(k * list.length / 16)]) : list.slice();
   while (items.length < 6) items.push(list[items.length % list.length]);
   OR.items = items;
   items.forEach((p, i) => {
     const c = el("div", "o-card"); c.style.borderColor = ORB_COLORS[i % 6];
-    const im = document.createElement("img"); im.src = p.src; im.alt = p.caption || "Our memory"; im.decoding = "async"; im.draggable = false;
-    im.addEventListener("error", () => c.classList.add("ph"), { once: true });
+    const im = document.createElement("img"); im.alt = p.caption || "Our memory"; im.decoding = "async"; im.draggable = false; im.dataset.full = p.src;
+    const rank = Math.min(i, items.length - i); // distance from the front card: closest load first
+    OR.tm.push(setTimeout(() => setImg(im, p.src, 480, () => c.classList.add("ph")), rank < 3 ? 0 : rank * 180));
     c.appendChild(im); stage.appendChild(c); OR.cards.push(c); $("orbTicks").appendChild(document.createElement("i"));
   });
   OR.pos = OR.target = 0;
@@ -1560,6 +1592,7 @@ function orbLoop(t) {
 function orbGo(i) { const n = OR.cards.length; if (n) OR.target = i + n * Math.round((OR.target - i) / n); }
 function openOrbit() {
   OR.on = true; OR.idle = OR.auto = performance.now();
+  if (!seen("orbHint")) { const h = $("orbHint"); h.classList.remove("show"); void h.offsetWidth; h.classList.add("show"); }
   $("orbit").classList.add("show"); document.body.classList.add("orbit-open"); document.body.style.overflow = "hidden";
   $("albumBtn").setAttribute("aria-expanded", "true");
   $("orbNum").textContent = "LOADING…"; $("orbTitle").textContent = "";
@@ -1583,7 +1616,7 @@ function initOrbit() {
   ov.addEventListener("pointerup", () => {
     if (!dn) return; const d = dn; dn = null; end(); OR.target = Math.round(OR.target);
     const c = !d.moved && d.t.closest ? d.t.closest(".o-card") : null;
-    if (c) { const i = OR.cards.indexOf(c), n = OR.cards.length; if (i === ((Math.round(OR.pos) % n) + n) % n) { const im = c.querySelector("img"); openLightbox(im.src, im.alt, OR.items[i].caption); } else orbGo(i); }
+    if (c) { const i = OR.cards.indexOf(c), n = OR.cards.length; if (i === ((Math.round(OR.pos) % n) + n) % n) { const im = c.querySelector("img"); openLightbox(im.dataset.full || im.src, im.alt, OR.items[i].caption); } else orbGo(i); }
   });
   ov.addEventListener("pointercancel", () => { dn = null; end(); });
   let wt = 0; ov.addEventListener("wheel", e => { const t = Date.now(); if (t - wt > 260) { wt = t; bump(e.deltaY > 0 ? 1 : -1); } }, { passive: true });
@@ -1695,7 +1728,66 @@ function initScene3d() {
     document.body.appendChild(cube);
   });
 }
-initCollage(); initGestures(); initFlow(); initOrbit(); initTilt(); initScene3d();
+/* ===== POLISH + OPTIONAL ART (drop files into assets/art/ and they are picked up automatically) ===== */
+function tryArt(names, ok) { // first existing file wins; silently nothing if none exist
+  const next = k => { if (k >= names.length) return; const im = new Image(); im.onload = () => ok(names[k]); im.onerror = () => next(k + 1); im.src = names[k]; };
+  next(0);
+}
+function initPolish() {
+  document.addEventListener("load", e => { if (e.target.tagName === "IMG") e.target.classList.add("ld"); }, true); // photo fade-in once decoded
+  tryArt(["assets/art/cover.png", "assets/art/cover.jpg", "assets/art/cover.webp"], u => { const c = $("bookCover"); c.style.backgroundImage = 'url("' + u + '")'; c.classList.add("has-art"); });
+  tryArt(["assets/art/paper.jpg", "assets/art/paper.png", "assets/art/paper.webp"], u => { document.body.style.setProperty("--paper", 'url("' + u + '")'); document.body.classList.add("has-paper"); });
+}
+/* ===== ART: 3D renders (Magic Patterns CDN) + optional Figma vector (assets/art/vector.svg, drawn on as you scroll) ===== */
+const ART = {
+  heart: "https://cdn.magicpatterns.com/patterns/generated-images/014de0b3-f7cb-48ae-b96d-fd0b117f788c.jpg",
+  locket: "https://cdn.magicpatterns.com/patterns/generated-images/2b9e63c4-6278-4b2a-be6d-c6c64c518b7c.jpg",
+  bow: "https://cdn.magicpatterns.com/patterns/generated-images/81929d2a-8d01-439c-9d5f-d6be0c8dcb2e.jpg",
+  envelope: "https://cdn.magicpatterns.com/patterns/generated-images/f638ed5c-3590-4699-a26a-7f640554b9a5.jpg",
+  paper: "https://cdn.magicpatterns.com/patterns/generated-images/d72938c6-745e-45d6-b0a0-9f0250ecaf23.jpg"
+};
+function addObj(sectionId, url) { // a floating 3D object above a section title
+  const sec = document.getElementById(sectionId), t = sec && sec.querySelector(".section-title"); if (!t) return;
+  const im = new Image(); im.className = "m3d"; im.alt = ""; im.setAttribute("aria-hidden", "true"); im.decoding = "async";
+  im.addEventListener("error", () => im.remove(), { once: true }); im.src = url; t.before(im);
+}
+const BUILTIN_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
+  '<path d="M150 172C60 112 38 52 90 40C125 33 145 55 150 74C155 55 175 33 210 40C262 52 240 112 150 172Z"/>' +
+  '<path d="M150 74C134 54 122 64 131 74C138 82 148 76 150 74C152 76 162 82 169 74C178 64 166 54 150 74Z"/>' +
+  '<path d="M150 172C152 188 124 198 108 188C92 177 108 160 121 171C136 183 176 192 204 180C226 170 238 176 252 188"/>' +
+  '<path d="M52 128C40 126 36 114 44 108C52 102 62 110 57 118C54 123 47 120 49 115"/>' +
+  '<path d="M255 92C268 90 274 100 267 108C260 115 250 107 255 100C258 96 264 99 262 103"/>' +
+  '<path d="M20 190C50 176 70 200 100 188"/></svg>';
+async function initVector() { // Figma export: save as assets/art/vector.svg. Strokes draw themselves when scrolled into view.
+  try {
+    let text = BUILTIN_SVG; // built-in vector; a Figma export saved as assets/art/vector.svg replaces it
+    try { const r = await fetch("assets/art/vector.svg"); if (r.ok) text = await r.text(); } catch (e) {}
+    const doc = new DOMParser().parseFromString(text, "image/svg+xml"), svg = doc.documentElement;
+    if (svg.nodeName.toLowerCase() !== "svg") return;
+    svg.querySelectorAll("script,foreignObject").forEach(n => n.remove());
+    [...svg.attributes].forEach(a => { if (/^on/i.test(a.name)) svg.removeAttribute(a.name); });
+    const box = el("div", "vec-art"); box.setAttribute("aria-hidden", "true"); box.appendChild(document.importNode(svg, true));
+    const stage = document.querySelector(".heart-stage") || document.querySelector("header.hero .big-heart"); if (!stage) return;
+    stage.after(box);
+    const parts = [...box.querySelectorAll("path,line,polyline,circle,ellipse,rect")];
+    parts.forEach((p, k) => {
+      const stroked = p.getAttribute("stroke") && p.getAttribute("stroke") !== "none";
+      if (stroked && p.getTotalLength && !reduceMotion) { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.style.transition = "stroke-dashoffset 2.2s ease " + (k * 0.12) + "s"; }
+      else if (!reduceMotion) { p.style.opacity = 0; p.style.transition = "opacity 1.2s ease " + (k * 0.12) + "s"; }
+    });
+    const go = () => parts.forEach(p => { p.style.strokeDashoffset = 0; p.style.opacity = 1; });
+    if (reduceMotion || !("IntersectionObserver" in window)) go();
+    else new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { go(); o.disconnect(); } }, { threshold: 0.3 }).observe(box);
+  } catch (e) { /* no vector file yet */ }
+}
+function initArt() {
+  addObj("journey-together", ART.heart); addObj("remember", ART.locket); addObj("secret-letter", ART.envelope);
+  const bow = document.querySelector("#collageStage .bow");
+  if (bow) { const im = new Image(); im.alt = ""; im.decoding = "async"; im.addEventListener("error", () => { im.remove(); bow.textContent = "🎀"; }, { once: true }); im.src = ART.bow; bow.textContent = ""; bow.appendChild(im); }
+  document.body.style.setProperty("--paper", 'url("' + ART.paper + '")'); document.body.classList.add("has-paper");
+  initVector();
+}
+initCollage(); initGestures(); initFlow(); initOrbit(); initTilt(); initScene3d(); initPolish(); initArt();
 
 initChapters();
 initBook();
